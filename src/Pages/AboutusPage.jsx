@@ -1,111 +1,167 @@
 import React from "react";
-import { Link } from 'react-router-dom';
+import { motion } from "framer-motion";
+import { Building2, Globe2, Lightbulb, Users } from "lucide-react";
 
-// Shishu Icon - bigger on mobile
-const ShishuIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-6 h-6 mr-2 text-blue-600 sm:w-5 sm:h-5 sm:mr-2"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    strokeWidth={3}
-  >
-    <rect x="3" y="3" width="7" height="7" rx="1" ry="1" />
-    <rect x="14" y="3" width="7" height="7" rx="1" ry="1" />
-    <rect x="3" y="14" width="7" height="7" rx="1" ry="1" />
-    <rect x="14" y="14" width="7" height="7" rx="1" ry="1" />
-  </svg>
-);
+export default function About() {
+  const highlights = [
+    {
+      icon: <Building2 size={26} />,
+      title: "Established Legacy",
+      desc: "Over a decade of trust, innovation, and excellence in financial services.",
+    },
+    {
+      icon: <Users size={26} />,
+      title: "Client First",
+      desc: "We prioritize relationships, not transactions — delivering tailored solutions.",
+    },
+    {
+      icon: <Lightbulb size={26} />,
+      title: "Innovative Thinking",
+      desc: "We merge financial expertise with modern technology to transform wealth growth.",
+    },
+    {
+      icon: <Globe2 size={26} />,
+      title: "Global Reach",
+      desc: "From local investors to global markets — we make finance borderless.",
+    },
+  ];
 
-// Kishore Icon - bigger on mobile
-const KishoreIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-6 h-6 mr-2 text-blue-600 sm:w-5 sm:h-5 sm:mr-2"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    strokeWidth={3}
-  >
-    <rect x="4" y="7" width="16" height="10" rx="2" ry="2" />
-    <rect x="7" y="4" width="10" height="5" rx="2" ry="2" />
-  </svg>
-);
-
-// Tarun Icon - bigger on mobile
-const TarunIcon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    className="w-6 h-6 mr-2 text-blue-600 sm:w-5 sm:h-5 sm:mr-2"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    strokeWidth={3}
-  >
-    <rect x="3" y="5" width="18" height="12" rx="2" ry="2" />
-    <path d="M8 17h8" />
-    <path d="M12 17v4" />
-  </svg>
-);
-
-const AboutLoanPortal = () => {
   return (
-    <div className="px-4 py-8 mx-auto max-w-7xl sm:px-6 lg:px-8">
-      <section className="text-gray-800">
-        <h2 className="mb-4 text-3xl font-bold sm:text-3xl">Mudra Loan</h2>
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-blue-50 via-white to-blue-100 text-slate-900">
+      {/* Animated Background Glow */}
+      <motion.div
+        className="absolute inset-0 z-0 overflow-hidden"
+        animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
+        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 30% 30%, rgba(59,130,246,0.15) 0%, transparent 60%), radial-gradient(circle at 70% 70%, rgba(99,102,241,0.15) 0%, transparent 60%)",
+          backgroundSize: "200% 200%",
+        }}
+      ></motion.div>
 
-        <p className="mb-4 text-lg font-semibold sm:text-lg">
-          Get Mudra Loan In-principle Approval in 59 Minutes. From anywhere, anytime without visiting Bank Branch
+      {/* Hero Section */}
+      <motion.section
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8 }}
+        className="relative z-10 max-w-6xl px-4 pt-20 pb-16 mx-auto text-center"
+      >
+        <h1 className="text-4xl font-bold text-slate-800 md:text-5xl">
+          About 
+        </h1>
+        <p className="max-w-2xl mx-auto mt-6 text-base text-slate-600">
+          We are building the future of finance — empowering investors, enterprises,
+          and institutions to make smarter, faster, and safer financial decisions.
         </p>
 
-        <p className="mb-4 text-base sm:text-base">
-          A MUDRA Loan Yojna is being provided under the MUDRA Yojna to the non-corporate and non-farming small and micro enterprises/ businesses.
-          Loans upto INR 10 Lacs can be availed under the MUDRA scheme. <strong>Micro Units Development and Refinance Agency Limited (MUDRA)</strong> is an NBFC supporting the development of small business owners in India.
-        </p>
+        {/* Floating motion cards */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, y: [0, -10, 0] }}
+          transition={{ delay: 1, duration: 6, repeat: Infinity }}
+          className="absolute w-20 h-20 rounded-full bg-blue-100/60 top-20 left-[15%] blur-2xl"
+        ></motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1, y: [0, 10, 0] }}
+          transition={{ delay: 0.5, duration: 5, repeat: Infinity }}
+          className="absolute w-24 h-24 rounded-full bg-indigo-100/60 bottom-32 right-[10%] blur-3xl"
+        ></motion.div>
+      </motion.section>
 
-        <p className="mb-4 text-base sm:text-base">
-          The MUDRA Loan Yojna are to be provided for income generating small business activities across manufacturing, processing, services or trading sectors and would cover all Individuals/ Proprietary Concerns/ Partnership Firms/ Government Limited Companies/ Entities of any other legal forms running as shopkeepers, artisans, self-help groups, manufacturing units, hawkers, professionals, service providers, etc.
-        </p>
+      {/* Highlights Section */}
+      <motion.section
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ delay: 0.3 }}
+        className="relative z-10 grid max-w-6xl grid-cols-1 gap-8 px-6 mx-auto md:grid-cols-2 lg:grid-cols-4"
+      >
+        {highlights.map((item, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.2 }}
+            whileHover={{ scale: 1.05 }}
+            className="p-6 border shadow-md bg-white/80 backdrop-blur-lg rounded-2xl border-slate-100 hover:shadow-xl"
+          >
+            <div className="flex items-center justify-center w-12 h-12 mx-auto mb-4 text-blue-700 bg-blue-50 rounded-xl">
+              {item.icon}
+            </div>
+            <h3 className="text-lg font-semibold text-center">{item.title}</h3>
+            <p className="mt-2 text-sm text-center text-slate-600">{item.desc}</p>
+          </motion.div>
+        ))}
+      </motion.section>
 
-        <p className="mb-4 text-base sm:text-base">
-          The <strong>MUDRA Yojna</strong> can be extended under 3 categories as mentioned below:
-        </p>
-
-        <ul className="mb-8 space-y-3 text-base sm:text-base">
-          <li className="flex items-start">
-            <ShishuIcon /> <span><strong>Shishu :</strong> Offers loans upto INR 50,000.</span>
-          </li>
-          <li className="flex items-start">
-            <KishoreIcon /> <span><strong>Kishore :</strong> Offers loans above INR 50,000 and upto INR 5 Lacs.</span>
-          </li>
-          <li className="flex items-start">
-            <TarunIcon /> <span><strong>Tarun :</strong> Offers loans above INR 10 Lacs and upto INR 20 Lacs.</span>
-          </li>
-        </ul>
-
-        <h3 className="mb-4 text-2xl font-semibold sm:text-2xl">Mudra Loan Eligibility</h3>
-
-        <p className="mb-2 text-lg sm:text-base">Mudra loan can be availed by the following entities:</p>
-
-        <ul className="mb-10 ml-4 space-y-1 text-sm text-gray-700 list-disc sm:text-base">
-          <li>Applicants with minimum age of 18 years and maximum 65 years</li>
-          <li>Business owners</li>
-          <li>Shopkeepers</li>
-          <li>Small Industrialists and Manufacturers</li>
-          <li>Individuals involved with Agricultural activities</li>
-          <li>Startup entrepreneurs</li>
-        </ul>
-
-        <Link
-          to="/apply"
-          className="inline-block px-6 py-2 text-sm font-bold text-white bg-orange-700 rounded hover:bg-orange-800 sm:text-base"
+      {/* Timeline Section */}
+      <section className="relative z-10 max-w-6xl px-6 mx-auto mt-24 mb-20">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 text-3xl font-bold text-center"
         >
-          Apply For Mudra Loan →
-        </Link>
+          Our Journey
+        </motion.h2>
+
+        <div className="relative ml-6 border-l-2 border-blue-200">
+          {[
+            {
+              year: "2013",
+              text: "Founded with a mission to make finance accessible to everyone.",
+            },
+            {
+              year: "2017",
+              text: "Launched digital investment platform, reaching 50,000+ clients.",
+            },
+            {
+              year: "2020",
+              text: "Expanded into wealth analytics, AI-powered advisory, and global trading.",
+            },
+            {
+              year: "2024",
+              text: "Became a trusted financial partner for leading corporates & institutions.",
+            },
+          ].map((milestone, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ delay: i * 0.2 }}
+              className="mb-10 ml-4"
+            >
+              <div className="absolute w-4 h-4 bg-blue-600 rounded-full -left-[9px] border-2 border-white"></div>
+              <h3 className="text-lg font-semibold text-blue-700">{milestone.year}</h3>
+              <p className="mt-1 text-slate-700">{milestone.text}</p>
+            </motion.div>
+          ))}
+        </div>
       </section>
+
+      {/* Final CTA Section */}
+      <motion.section
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="relative z-10 px-6 pb-24 text-center"
+      >
+        <h2 className="text-3xl font-bold text-slate-800">
+          Together, we build <span className="text-blue-700">Financial Confidence.</span>
+        </h2>
+        <p className="max-w-2xl mx-auto mt-3 text-slate-600">
+          We believe in growing with our clients — every success story starts with trust, 
+          innovation, and collaboration.
+        </p>
+        <motion.button
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="px-6 py-3 mt-6 text-white bg-blue-700 rounded-full shadow-md hover:bg-blue-800"
+        >
+          Learn More
+        </motion.button>
+      </motion.section>
     </div>
   );
-};
-
-export default AboutLoanPortal;
+}

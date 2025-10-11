@@ -2,7 +2,7 @@ import React from "react";
 import { FaPhoneAlt, FaEnvelope, FaGlobe } from "react-icons/fa";
 import { motion } from "framer-motion";
 
-// Reusable animation variants
+// Animation variants
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
   visible: (i = 0) => ({
@@ -18,81 +18,129 @@ const fadeUp = {
 
 const ContactPage = () => {
   return (
-    <div className="bg-white ">
-      {/* Header */}
-
-
-      <h1 className="font-serif text-3xl font-bold text-center md:text-4xl">Contact Us</h1>
-      <p className="mt-3 text-sm font-thin text-center text-gray-600">
-        Have questions or need help? We’re here to assist you.
-      </p>
-
-      {/* Get In Touch Section */}
-      <div className=" bg-gray-50">
-        <motion.h3
-          className="mt-2 mb-6 font-bold text-center text-black tex-4xl fon6t-serif"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeUp}
-        >
-          <span className="text-xl">Get In Touch</span>
-        </motion.h3>
-
-        <div className="grid max-w-5xl grid-cols-1 gap-8 px-4 mx-auto md:grid-cols-3">
-          {[FaGlobe, FaPhoneAlt, FaEnvelope].map((Icon, i) => (
-            <motion.div
-              key={i}
-              className="p-6 text-center bg-white border rounded-md shadow"
+    <section id="contact" className="py-10 contact-section ">
+      <div className="container px-6 mx-auto">
+        <div className="text-4xl font-bold text-center">
+            <motion.h2
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              custom={i}
               variants={fadeUp}
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 200 }}
             >
-              <div className="flex items-center justify-center mx-auto mb-4 text-2xl text-white bg-orange-500 rounded-full w-14 h-14">
-                <Icon />
+              CONTACT US
+            </motion.h2>
+           
+            <motion.p
+              className="mt-2 mb-6 text-base text-gray-600 "
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+            >
+              Ready to get started? Get in touch with us today.
+            </motion.p>
+
+  </div>
+        <div className="flex flex-col gap-12 contact-content md:flex-row">
+          
+          {/* Contact Info */}
+          
+ <div>
+            <div className="space-y-4 contact-details">
+              <motion.div
+                className="flex items-start gap-4 contact-item"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                custom={0}
+                variants={fadeUp}
+              >
+                <FaEnvelope className="mt-1 text-2xl text-blue-500" />
+                <div>
+                  <h4 className="font-semibold">Email</h4>
+                  <p>hello@primeservices.com</p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="flex items-start gap-4 contact-item"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                custom={1}
+                variants={fadeUp}
+              >
+                <FaPhoneAlt className="mt-1 text-2xl text-blue-500" />
+                <div>
+                  <h4 className="font-semibold">Phone</h4>
+                  <p>+1 (555) 123-4567</p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="flex items-start gap-4 contact-item"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                custom={2}
+                variants={fadeUp}
+              >
+                <FaGlobe className="mt-1 text-2xl text-blue-500" />
+                <div>
+                  <h4 className="font-semibold">Office</h4>
+                  <p>
+                    123 Business Ave, Suite 100
+                    <br />
+                    New York, NY 10001
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <motion.div
+            className="flex-1 contact-form"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            custom={3}
+          >
+            <form className="flex flex-col gap-4 p-6 bg-white shadow-lg form rounded-xl">
+              <div className="form-group">
+                <input
+                  type="text"
+                  placeholder="Your Name"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md form-input focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
               </div>
+              <div className="form-group">
+                <input
+                  type="email"
+                  placeholder="Your Email"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md form-input focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+              </div>
+              <div className="form-group">
+                <textarea
+                  placeholder="Your Message"
+                  rows="5"
+                  className="w-full px-4 py-2 border border-gray-300 rounded-md form-input focus:outline-none focus:ring-2 focus:ring-blue-400"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                className="w-full py-3 text-white transition bg-blue-500 rounded-md btn btn-primary hover:bg-blue-600"
+              >
+                Send Message
+              </button>
+            </form>
+          </motion.div>
 
-              {i === 0 && (
-                <p className="text-gray-700">
-                  Swavalamban Bhavan, C-11, G-Block,
-                  Bandra Kurla Complex, Bandra (E),
-                  Mumbai – 400051
-
-                </p>
-              )}
-
-              {i === 1 && (
-                <>
-                  <p className="font-semibold text-gray-900">Support 24/7</p>
-                  <a
-                    href="tel:+918981437136"
-                    className="inline-block mt-1 text-blue-600 hover:underline"
-                  >
-                    +91 9134254602
-                  </a>
-                </>
-              )}
-
-              {i === 2 && (
-                <>
-                  <p className="font-semibold text-gray-900">Business Query</p>
-                  <a
-                    href="mailto:support@dhani-finance.com"
-                    className="inline-block mt-1 text-blue-600 hover:underline"
-                  >
-                    Info@mudraloan.in
-                  </a>
-                </>
-              )}
-            </motion.div>
-          ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

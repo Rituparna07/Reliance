@@ -1,72 +1,70 @@
-// src/components/Heading.jsx
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { HiMenu, HiX } from 'react-icons/hi';
+import React, { useState } from "react";
+import { motion,  } from "framer-motion";
+import { Menu, Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-const Heading = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+const Header = () => {
+  const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
 
-  const handleRedirect = (section) => {
-    if (section === 'status' || section === 'apply') {
-      navigate(`/${section}`);
-    } else {
-      navigate('/', { state: { section } });
-    }
-    setMenuOpen(false);
+  const navItems = [
+    { name: "Home", id: "home" },
+    { name: "About Us", id: "aboutus" },
+    { name: "Services", id: "services" },
+    { name: "About", id: "aboutus" },
+    { name: "Solution", id: "solution" },
+    { name: "Contact", id: "contact" },
+  ];
+
+  const handleNav = (id) => {
+    navigate("/", { state: { section: id } });
+    setIsOpen(false);
   };
 
   return (
-    <header className="relative flex items-center justify-between px-4 py-2 bg-white shadow md:px-6">
-      {/* Logo - left */}
-      <div className="flex items-center">
-        <img
-          src="https://www.mudraloanindia.org.in/public/front/img/logo.png"
-          alt="Dhani Logo"
-          className="w-auto h-14 md:h-20"
-        />
-      </div>
+     <header className="sticky top-0 z-40 border-b border-gray-200 backdrop-blur bg-white/60">
+        <div className="flex items-center justify-between px-6 py-4 mx-auto max-w-7xl">
+          <div className="flex items-center gap-4">
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.45 }}
+              className="flex items-center gap-3"
+            >
+              <div className="flex items-center justify-center w-10 h-10 font-bold text-white rounded-full bg-gradient-to-br from-indigo-600 to-sky-400">R</div>
+              <div>
+                <h1 className="text-lg font-semibold">Reliance</h1>
+                <p className="text-xs text-gray-500 -mt-0.5">Simplifying tomorrow</p>
+              </div>
+            </motion.div>
 
-      {/* Hamburger Icon - right on mobile */}
-      <div className="md:hidden">
-        <button onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <HiX size={28} /> : <HiMenu size={28} />}
-        </button>
-      </div>
+            <nav className="items-center hidden gap-6 ml-8 md:flex">
+              <a className="text-sm font-medium hover:text-indigo-600" href="#">Home</a>
+              <a className="text-sm font-medium hover:text-indigo-600" href="#aboutus">About</a>
+              <a className="text-sm font-medium hover:text-indigo-600" href="#services">Services</a>
+              <a className="text-sm font-medium hover:text-indigo-600" href="#solution">Solutions</a>
+              <a className="text-sm font-medium hover:text-indigo-600" href="#contact">Contact</a>
+            </nav>
+          </div>
 
-      {/* Desktop Navigation - hidden on small */}
-      <nav className="items-center hidden ml-auto space-x-6 font-bold text-gray-700 md:flex">
-        <button onClick={() => handleRedirect('home')} className="hover:text-orange-700">HOME</button>
-        <button onClick={() => handleRedirect('aboutus')} className="hover:text-orange-700">ABOUT US</button>
-        <button onClick={() => handleRedirect('services')} className="hover:text-orange-700">SERVICES</button>
-        <button onClick={() => handleRedirect('status')} className="hover:text-orange-700">CHECK STATUS</button>
-        <button onClick={() => handleRedirect('contact')} className="hover:text-orange-700">CONTACT US</button>
-        <button
-          onClick={() => handleRedirect('apply')}
-          className="px-5 py-2 font-bold text-white bg-orange-700 rounded hover:bg-orange-800"
-        >
-          Apply
-        </button>
-      </nav>
+          <div className="flex items-center gap-3">
+            <div className="items-center hidden gap-2 px-3 py-1 bg-white border border-gray-200 rounded-lg md:flex">
+              <Search size={16} />
+              <input className="text-sm outline-none w-36" placeholder="Search products" />
+            </div>
 
-      {/* Mobile Navigation - visible when menuOpen */}
-      {menuOpen && (
-        <div className="absolute left-0 right-0 z-50 flex flex-col items-start px-6 py-5 space-y-4 text-base font-bold text-gray-700 bg-white shadow-md top-[68px] md:hidden">
-          <button onClick={() => handleRedirect('home')} className="hover:text-orange-600">HOME</button>
-          <button onClick={() => handleRedirect('aboutus')} className="hover:text-orange-600">ABOUT US</button>
-          <button onClick={() => handleRedirect('services')} className="hover:text-orange-600">SERVICES</button>
-          <button onClick={() => handleRedirect('privacy')} className="hover:text-orange-600">PRIVACY</button>
-          <button onClick={() => handleRedirect('status')} className="hover:text-orange-600">CHECK STATUS</button>
-          <button
-            onClick={() => handleRedirect('apply')}
-            className="px-5 py-2 font-bold text-white bg-orange-700 rounded hover:bg-orange-900"
-          >
-            Apply
-          </button>
+            <button className="items-center hidden gap-2 px-4 py-2 text-sm font-medium text-white transition bg-indigo-600 rounded-lg md:inline-flex hover:bg-indigo-700">
+              Get Started
+            </button>
+
+            <button className="p-2 rounded-md md:hidden hover:bg-gray-100">
+              <Menu size={20} />
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+      </header>
+
   );
 };
 
-export default Heading;
+export default Header;

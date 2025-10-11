@@ -4,18 +4,17 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { motion, useAnimation } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 
-import Header from './components/Header'; // your nav with handleNav(section)
+import Header from './components/Header';
 import Footer from './components/Footer';
 
 import Home from './Pages/Home';
 import OurservicesPage from './Pages/OurservicesPage';
 import AboutusPage from './Pages/AboutusPage';
-import LoanProcess from './Pages/LoanProcess';
-import LoanApplyForm from './Pages/LoanApplyForm';
+import Solution from './Pages/Solution';
 import ContactPage from './Pages/ContactPage';
-import CheckStatus from './Pages/CheckStatus';
 
-// Scroll to top on route change
+
+// ✅ Scroll to top on route change
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -24,7 +23,7 @@ const ScrollToTop = () => {
   return null;
 };
 
-// Scroll fade animation wrapper
+// ✅ Scroll fade animation wrapper
 const ScrollFadeUp = ({ children, delay = 0 }) => {
   const controls = useAnimation();
   const [ref, inView] = useInView({
@@ -65,7 +64,14 @@ function HomeWrapper() {
       const el = document.getElementById(section);
       if (el) {
         setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
+          const headerOffset = 80; // 👈 header height (px)
+          const elementPosition = el.getBoundingClientRect().top + window.scrollY;
+          const offsetPosition = elementPosition - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth',
+          });
         }, 500); // delay ensures animation mount
       }
     }
@@ -74,23 +80,23 @@ function HomeWrapper() {
   return (
     <>
       <ScrollFadeUp delay={0}>
-        <section id="home"><Home /></section>
+        <section id="home" className="scroll-mt-20"><Home /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.2}>
-        <section id="aboutus"><AboutusPage /></section>
+        <section id="aboutus" className="scroll-mt-20"><AboutusPage /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.4}>
-        <section id="services"><OurservicesPage /></section>
+        <section id="services" className="scroll-mt-20"><OurservicesPage /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.6}>
-        <section id="loanprocess"><LoanProcess /></section>
+        <section id="solution" className="scroll-mt-20"><Solution /></section>
       </ScrollFadeUp>
 
       <ScrollFadeUp delay={0.8}>
-        <section id="contact"><ContactPage /></section>
+        <section id="contact" className="scroll-mt-20"><ContactPage /></section>
       </ScrollFadeUp>
     </>
   );
@@ -100,12 +106,10 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
-      <Header /> {/* Include buttons that call navigate('/', { state: { section: 'aboutus' } }) */}
+      <Header />
 
       <Routes>
         <Route path="/" element={<HomeWrapper />} />
-        <Route path="/status" element={<CheckStatus />} />
-        <Route path="/apply" element={<LoanApplyForm />} />
       </Routes>
 
       <Footer />
