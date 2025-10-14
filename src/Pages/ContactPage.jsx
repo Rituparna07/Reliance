@@ -58,7 +58,7 @@ const ContactPage = () => {
                 <FaEnvelope className="mt-1 text-2xl text-blue-500" />
                 <div>
                   <h4 className="font-semibold">Email</h4>
-                  <p>hello@primeservices.com</p>
+                  <p>info@reliancecapitals.in</p>
                 </div>
               </motion.div>
 
@@ -73,7 +73,7 @@ const ContactPage = () => {
                 <FaPhoneAlt className="mt-1 text-2xl text-blue-500" />
                 <div>
                   <h4 className="font-semibold">Phone</h4>
-                  <p>+1 (555) 123-4567</p>
+                  <p>180030011111</p>
                 </div>
               </motion.div>
 
@@ -87,11 +87,11 @@ const ContactPage = () => {
               >
                 <FaGlobe className="mt-1 text-2xl text-blue-500" />
                 <div>
-                  <h4 className="font-semibold">Office</h4>
+                  <h4 className="font-semibold">Address</h4>
                   <p>
-                    123 Business Ave, Suite 100
+                     “6 th Floor, Reliance Centre, off, Western Express Hwy, Santacruz East
                     <br />
-                    New York, NY 10001
+                    Mumbai, Maharashtra 400055
                   </p>
                 </div>
               </motion.div>

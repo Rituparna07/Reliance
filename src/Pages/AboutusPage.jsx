@@ -1,29 +1,18 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Building2, Globe2, Lightbulb, Users } from "lucide-react";
+const fadeInUp = {
+  hidden: { opacity: 0, y: 50 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { delay: i * 0.3, duration: 0.6, ease: "easeOut" },
+  }),
+};
 
 export default function About() {
   const highlights = [
-    {
-      icon: <Building2 size={26} />,
-      title: "Established Legacy",
-      desc: "Over a decade of trust, innovation, and excellence in financial services.",
-    },
-    {
-      icon: <Users size={26} />,
-      title: "Client First",
-      desc: "We prioritize relationships, not transactions — delivering tailored solutions.",
-    },
-    {
-      icon: <Lightbulb size={26} />,
-      title: "Innovative Thinking",
-      desc: "We merge financial expertise with modern technology to transform wealth growth.",
-    },
-    {
-      icon: <Globe2 size={26} />,
-      title: "Global Reach",
-      desc: "From local investors to global markets — we make finance borderless.",
-    },
+   
   ];
 
   return (
@@ -54,6 +43,35 @@ export default function About() {
           We are building the future of finance — empowering investors, enterprises,
           and institutions to make smarter, faster, and safer financial decisions.
         </p>
+        
+         <motion.div
+                  className="flex flex-col items-center gap-12 mt-12 md:flex-row"
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  variants={fadeInUp}
+                >
+                  <div className="flex-1">
+                    <img
+                      src="https://www.relakhs.com/wp-content/uploads/2023/05/Reliance-Home-Finance-NCDs-_-Latest-Public-Issue-Details.jpg"
+                      alt="Modern Solutions"
+                      className="transition-transform duration-500 shadow-2xl rounded-3xl hover:scale-105"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="mb-2 text-4xl font-bold text-gray-900">
+                      Transform Your Business
+                    </h3>
+                    <p className="mb-2 text-lg text-gray-700">
+                      Our solutions are tailored to meet your unique challenges. With
+                      cutting-edge technology and expert guidance, we ensure that your
+                      business thrives in a competitive environment.
+                    </p>
+                    <button className="px-6 py-3 text-white transition-opacity shadow-lg bg-gradient-to-r from-pink-500 to-orange-400 rounded-xl hover:opacity-90">
+                      Explore More
+                    </button>
+                  </div>
+                </motion.div>
 
         {/* Floating motion cards */}
         <motion.div
@@ -96,7 +114,7 @@ export default function About() {
       </motion.section>
 
       {/* Timeline Section */}
-      <section className="relative z-10 max-w-6xl px-6 mx-auto mt-24 mb-20">
+      <section className="relative z-10 max-w-6xl px-6 mx-auto mt-4 mb-20">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -140,28 +158,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Final CTA Section */}
-      <motion.section
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="relative z-10 px-6 pb-24 text-center"
-      >
-        <h2 className="text-3xl font-bold text-slate-800">
-          Together, we build <span className="text-blue-700">Financial Confidence.</span>
-        </h2>
-        <p className="max-w-2xl mx-auto mt-3 text-slate-600">
-          We believe in growing with our clients — every success story starts with trust, 
-          innovation, and collaboration.
-        </p>
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="px-6 py-3 mt-6 text-white bg-blue-700 rounded-full shadow-md hover:bg-blue-800"
-        >
-          Learn More
-        </motion.button>
-      </motion.section>
     </div>
   );
 }

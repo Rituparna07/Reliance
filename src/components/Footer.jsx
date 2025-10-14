@@ -8,6 +8,14 @@ const Footer = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
   };
 
+  // Links with href pointing to section ids
+  const exploreLinks = [
+    { name: "About", href: "#aboutus" },
+    { name: "Services", href: "#services" },
+    { name: "Solution", href: "#solution" },
+    { name: "Contact", href: "#contact" },
+  ];
+
   return (
     <motion.footer
       initial="hidden"
@@ -25,18 +33,13 @@ const Footer = () => {
       <div className="relative z-10 grid grid-cols-1 gap-10 px-6 py-16 mx-auto max-w-7xl md:grid-cols-3">
         {/* 🏢 Brand Section */}
         <motion.div variants={fadeUp} className="space-y-4">
-          <div className="flex items-center gap-3">
-            <motion.div
-              whileHover={{ scale: 1.15, rotate: 12 }}
-              className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white shadow-lg rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-400 shadow-indigo-700/30"
-            >
-              R
-            </motion.div>
+          <div className="flex items-center ">
             <div>
-              <h2 className="text-lg font-semibold text-white">Reliance Finance</h2>
-              <p className="text-sm text-gray-400">
-                © {new Date().getFullYear()} Reliance. All rights reserved.
-              </p>
+              <img
+                src="http://reliancecapitals.in/assets/img/logo-four.png"
+                alt="Reliance Finance Logo"
+                className="w-40 mx-auto h-14"
+              />
             </div>
           </div>
           <p className="text-sm leading-relaxed text-gray-400">
@@ -51,13 +54,13 @@ const Footer = () => {
             <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-gradient-to-r from-sky-400 to-indigo-500"></span>
           </h5>
           <ul className="space-y-2 text-sm">
-            {["About", "Investor Relations", "Sustainability", "Newsroom"].map((item) => (
+            {exploreLinks.map((item) => (
               <motion.li
-                key={item}
+                key={item.name}
                 whileHover={{ x: 6, scale: 1.05, color: "#60A5FA" }}
                 className="transition-all duration-300 cursor-pointer hover:text-sky-400"
               >
-                {item}
+                <a href={item.href}>{item.name}</a>
               </motion.li>
             ))}
           </ul>
@@ -69,16 +72,16 @@ const Footer = () => {
             Contact
             <span className="absolute left-0 -bottom-1 w-full h-0.5 bg-gradient-to-r from-indigo-500 to-sky-400"></span>
           </h5>
-          <p className="mb-3 text-sm text-gray-400">support@reliance.example</p>
-          <p className="mb-4 text-sm text-gray-400">Follow us on social media</p>
+          <p className="mb-3 text-sm text-gray-400"><span className="font-bold text-white">Cont -</span>180030011111</p>
+          <p className="mb-3 text-sm text-gray-400"><span className="font-bold text-white">Email -</span>info@reliancecapitals.in</p>
+          <p className="mb-3 text-sm text-gray-400"><span className="font-bold text-white">Address -</span>6th Floor, Reliance Centre, off Western Express Hwy, Santacruz East Mumbai, Maharashtra 400055</p>
+          <p className="mb-4 text-sm text-white">Follow us on social media</p>
 
           <div className="flex gap-4">
-            {[
-              { icon: Facebook, color: "from-blue-500 to-indigo-600" },
+            {[{ icon: Facebook, color: "from-blue-500 to-indigo-600" },
               { icon: Twitter, color: "from-sky-400 to-blue-500" },
               { icon: Linkedin, color: "from-blue-700 to-cyan-600" },
-              { icon: Instagram, color: "from-pink-500 to-yellow-500" },
-            ].map((item, index) => (
+              { icon: Instagram, color: "from-pink-500 to-yellow-500" }].map((item, index) => (
               <motion.div
                 key={index}
                 whileHover={{ scale: 1.2, rotate: 5 }}
@@ -97,7 +100,7 @@ const Footer = () => {
         className="relative z-10 py-5 text-xs text-center text-gray-400 border-t border-gray-700 backdrop-blur-sm"
       >
         <span className="text-gray-300">Designed with ❤️ by </span>
-        <span className="font-semibold text-sky-400">Reliance Finance Team</span>
+        <span className="font-semibold text-sky-400">Reliance Capital Team</span>
       </motion.div>
     </motion.footer>
   );

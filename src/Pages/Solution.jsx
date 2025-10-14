@@ -79,34 +79,7 @@ const SolutionsPage = () => {
         </div>
 
         {/* Image + Text Section */}
-        <motion.div
-          className="flex flex-col items-center gap-12 mt-32 md:flex-row"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-        >
-          <div className="flex-1">
-            <img
-              src="https://www.relakhs.com/wp-content/uploads/2023/05/Reliance-Home-Finance-NCDs-_-Latest-Public-Issue-Details.jpg"
-              alt="Modern Solutions"
-              className="transition-transform duration-500 shadow-2xl rounded-3xl hover:scale-105"
-            />
-          </div>
-          <div className="flex-1">
-            <h3 className="mb-6 text-4xl font-bold text-gray-900">
-              Transform Your Business
-            </h3>
-            <p className="mb-6 text-lg text-gray-700">
-              Our solutions are tailored to meet your unique challenges. With
-              cutting-edge technology and expert guidance, we ensure that your
-              business thrives in a competitive environment.
-            </p>
-            <button className="px-6 py-3 text-white transition-opacity shadow-lg bg-gradient-to-r from-pink-500 to-orange-400 rounded-xl hover:opacity-90">
-              Explore More
-            </button>
-          </div>
-        </motion.div>
+       
       </div>
     </section>
   );
