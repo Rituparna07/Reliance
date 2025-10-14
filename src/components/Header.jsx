@@ -37,7 +37,7 @@ const Header = () => {
           >
             <div>
               <img
-                src="http://reliancecapitals.in/assets/img/logo-four.png"
+                src="Image\img1.png"
                 alt="Reliance Finance Logo"
                 className="w-40 mx-auto h-14"
               />
