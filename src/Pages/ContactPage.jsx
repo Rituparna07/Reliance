@@ -2,145 +2,93 @@ import React from "react";
 import { FaPhoneAlt, FaEnvelope, FaGlobe } from "react-icons/fa";
 import { motion } from "framer-motion";
 
-// Animation variants
+// Parent container animation (stagger children)
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.2,
+    },
+  },
+};
+
+// Child fadeUp animation
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
-  visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: i * 0.2,
-      duration: 0.6,
-      ease: "easeOut",
-    },
-  }),
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
 };
 
 const ContactPage = () => {
   return (
-    <section id="contact" className="py-10 contact-section ">
-      <div className="container px-6 mx-auto">
-        <div className="text-4xl font-bold text-center">
-            <motion.h2
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
+    <div className="py-6 bg-white">
+      {/* Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="mb-10 text-center"
+      >
+        <h1 className="font-serif text-3xl font-bold md:text-4xl">Contact Us</h1>
+        <p className="mt-3 mb-6 text-sm font-thin text-gray-600">
+          Have questions or need help? We’re here to assist you.
+        </p>
+      </motion.div>
+
+      {/* Get In Touch Section */}
+      <motion.div
+        className="py-10 bg-gray-50"
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+      >
+        <div className="grid max-w-5xl grid-cols-1 gap-8 px-4 mx-auto md:grid-cols-3">
+          {[FaGlobe, FaPhoneAlt, FaEnvelope].map((Icon, i) => (
+            <motion.div
+              key={i}
+              className="p-6 text-center bg-white border rounded-md shadow cursor-pointer"
               variants={fadeUp}
+              whileHover={{ scale: 1.05, boxShadow: "0 15px 35px rgba(0,0,0,0.2)" }}
             >
-              CONTACT US
-            </motion.h2>
-           
-            <motion.p
-              className="mt-2 mb-6 text-base text-gray-600 "
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeUp}
-            >
-              Ready to get started? Get in touch with us today.
-            </motion.p>
-
-  </div>
-        <div className="flex flex-col gap-12 contact-content md:flex-row">
-          
-          {/* Contact Info */}
-          
- <div>
-            <div className="space-y-4 contact-details">
-              <motion.div
-                className="flex items-start gap-4 contact-item"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={0}
-                variants={fadeUp}
-              >
-                <FaEnvelope className="mt-1 text-2xl text-blue-500" />
-                <div>
-                  <h4 className="font-semibold">Email</h4>
-                  <p>info@reliancecapitals.in</p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="flex items-start gap-4 contact-item"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={1}
-                variants={fadeUp}
-              >
-                <FaPhoneAlt className="mt-1 text-2xl text-blue-500" />
-                <div>
-                  <h4 className="font-semibold">Phone</h4>
-                  <p>180030011111</p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="flex items-start gap-4 contact-item"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={2}
-                variants={fadeUp}
-              >
-                <FaGlobe className="mt-1 text-2xl text-blue-500" />
-                <div>
-                  <h4 className="font-semibold">Address</h4>
-                  <p>
-                     “6 th Floor, Reliance Centre, off, Western Express Hwy, Santacruz East
-                    <br />
-                    Mumbai, Maharashtra 400055
-                  </p>
-                </div>
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Contact Form */}
-          <motion.div
-            className="flex-1 contact-form"
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUp}
-            custom={3}
-          >
-            <form className="flex flex-col gap-4 p-6 bg-white shadow-lg form rounded-xl">
-              <div className="form-group">
-                <input
-                  type="text"
-                  placeholder="Your Name"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md form-input focus:outline-none focus:ring-2 focus:ring-blue-400"
-                />
+              <div className="flex items-center justify-center mx-auto mb-4 text-2xl text-white bg-blue-700 rounded-full w-14 h-14">
+                <Icon />
               </div>
-              <div className="form-group">
-                <input
-                  type="email"
-                  placeholder="Your Email"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md form-input focus:outline-none focus:ring-2 focus:ring-blue-400"
-                />
-              </div>
-              <div className="form-group">
-                <textarea
-                  placeholder="Your Message"
-                  rows="5"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md form-input focus:outline-none focus:ring-2 focus:ring-blue-400"
-                ></textarea>
-              </div>
-              <button
-                type="submit"
-                className="w-full py-3 text-white transition bg-blue-500 rounded-md btn btn-primary hover:bg-blue-600"
-              >
-                Send Message
-              </button>
-            </form>
-          </motion.div>
 
+              {i === 0 && (
+                <p className="text-gray-700">
+                6th Floor, Reliance Finance, off Western Express Hwy, Santacruz East Mumbai, Maharashtra 400055
+                </p>
+              )}
+
+              {i === 1 && (
+                <>
+                  <p className="font-semibold text-gray-900">Support 24/7</p>
+                  <a
+                    href="tel:+918282838499"
+                    className="inline-block mt-1 text-blue-600 hover:underline"
+                  >
+                    +91 8282838499
+                  </a>
+                </>
+              )}
+
+              {i === 2 && (
+                <>
+                  <p className="font-semibold text-gray-900">Business Query</p>
+                  <a
+                    href=""
+                    className="inline-block mt-1 text-blue-600 hover:underline"
+                  >
+                    info@reliancefinance.in
+                  </a>
+                </>
+              )}
+            </motion.div>
+          ))}
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </div>
   );
 };
 

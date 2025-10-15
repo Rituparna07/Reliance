@@ -1,17 +1,17 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, Search } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [show, setShow] = useState(false); // scroll-based visibility
   const navigate = useNavigate();
 
   const navItems = [
     { name: "Home", id: "home" },
-    { name: "About Us", id: "aboutus" },
+    { name: "About", id: "aboutus" },
     { name: "Services", id: "services" },
-    { name: "Solution", id: "solution" },
     { name: "Contact", id: "contact" },
   ];
 
@@ -21,13 +21,24 @@ const Header = () => {
   };
 
   const handleApplyNow = () => {
-    navigate("apply"); // ✅ Correct absolute route
+    navigate("/apply");
   };
 
+  useEffect(() => {
+    const handleScroll = () => setShow(window.scrollY > 50);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-gray-200 backdrop-blur bg-white/60">
-      <div className="flex items-center justify-between px-6 py-2 mx-auto max-w-7xl">
-        {/* Left - Logo and Nav */}
+    <motion.header
+      initial={{ y: -100 }}
+      animate={{ y: show ? 0 : -100 }}
+      transition={{ duration: 0.3 }}
+      className="fixed top-0 left-0 z-40 w-full border-gray-200 backdrop-blur bg-black/60"
+    >
+      <div className="flex items-center justify-between mx-auto max-w-7xl">
+        {/* Logo + Desktop Nav */}
         <div className="flex items-center gap-4">
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
@@ -35,21 +46,19 @@ const Header = () => {
             transition={{ duration: 0.45 }}
             className="flex items-center gap-3"
           >
-            <div>
-              <img
-                src="Image\img1.png"
-                alt="Reliance Finance Logo"
-                className="w-40 mx-auto h-14"
-              />
-            </div>
+            <img
+              src="Image/img1.png"
+              alt="Logo"
+              className="h-24 mx-auto w-36"
+            />
           </motion.div>
 
           {/* Desktop Navigation */}
-          <nav className="items-center hidden gap-6 ml-8 md:flex">
+          <nav className="hidden gap-6 ml-8 md:flex">
             {navItems.map((item) => (
               <a
                 key={item.id}
-                className="text-sm font-medium cursor-pointer hover:text-indigo-600"
+                className="text-lg font-medium text-white cursor-pointer hover:text-indigo-400"
                 onClick={() => handleNav(item.id)}
               >
                 {item.name}
@@ -58,7 +67,7 @@ const Header = () => {
           </nav>
         </div>
 
-        {/* Right - Search + Apply Button */}
+        {/* Search + Apply */}
         <div className="flex items-center gap-3">
           <div className="items-center hidden gap-2 px-3 py-1 bg-white border border-gray-200 rounded-lg md:flex">
             <Search size={16} />
@@ -68,10 +77,9 @@ const Header = () => {
             />
           </div>
 
-          {/* Apply Now Button */}
           <button
             onClick={handleApplyNow}
-            className="items-center hidden gap-2 px-4 py-2 text-sm font-medium text-white transition bg-indigo-600 rounded-lg md:inline-flex hover:bg-indigo-700"
+            className="items-center hidden gap-2 px-4 py-2 text-base font-medium text-white bg-indigo-600 rounded-lg md:inline-flex hover:bg-indigo-700"
           >
             Apply Now
           </button>
@@ -81,7 +89,7 @@ const Header = () => {
             className="p-2 rounded-md md:hidden hover:bg-gray-100"
             onClick={() => setIsOpen(!isOpen)}
           >
-            <Menu size={20} />
+            <Menu size={30} />
           </button>
         </div>
       </div>
@@ -103,7 +111,6 @@ const Header = () => {
             </a>
           ))}
 
-          {/* Apply Now inside mobile menu */}
           <button
             onClick={handleApplyNow}
             className="w-full px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700"
@@ -112,7 +119,7 @@ const Header = () => {
           </button>
         </motion.nav>
       )}
-    </header>
+    </motion.header>
   );
 };
 

@@ -6,11 +6,11 @@ import { useInView } from "react-intersection-observer";
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import FloatingCallButton from "./components/FloatingCallButton";
 
 import Home from "./Pages/Home";
 import OurservicesPage from "./Pages/OurservicesPage";
 import AboutusPage from "./Pages/AboutusPage";
-import Solution from "./Pages/Solution";
 import ContactPage from "./Pages/ContactPage";
 import ApplyPage from "./Pages/ApplyPage";
 import ApplyNow from "./Pages/ApplyPage";
@@ -82,7 +82,8 @@ function HomeWrapper() {
           <Home />
         </section>
       </ScrollFadeUp>
-        <ScrollFadeUp delay={0.2}>
+
+      <ScrollFadeUp delay={0.2}>
         <section id="apply" className="scroll-mt-20">
           <ApplyNow />
         </section>
@@ -97,12 +98,6 @@ function HomeWrapper() {
       <ScrollFadeUp delay={0.4}>
         <section id="services" className="scroll-mt-20">
           <OurservicesPage />
-        </section>
-      </ScrollFadeUp>
-
-      <ScrollFadeUp delay={0.6}>
-        <section id="solution" className="scroll-mt-20">
-          <Solution />
         </section>
       </ScrollFadeUp>
 
@@ -124,10 +119,11 @@ function App() {
 
       <Routes>
         <Route path="/" element={<HomeWrapper />} />
-        <Route path="/apply" element={<ApplyPage />} /> {/* Separate Apply Page */}
+        <Route path="/apply" element={<ApplyPage />} />
       </Routes>
 
       <Footer />
+      <FloatingCallButton /> {/* 🟢 Floating call button fixed on all pages */}
     </Router>
   );
 }

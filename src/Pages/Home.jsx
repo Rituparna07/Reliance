@@ -1,261 +1,215 @@
-import React, { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronRight } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronRight, ChevronLeft, Menu, Search } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
-export default function RelianceHome() {
-  const containerRef = useRef(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
+export default function HomePage() {
+  const navigate = useNavigate();
 
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.3 } },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-  };
-
-  const sections = [
-  {
-    tag: "Finance — Personal Loans",
-    title: "Welcome to",
-    highlight: "Reliance Capital",
-    desc: "Company known for caring and delighting the customers with high quality products and innovative services across domestic.",
-    btn1: "Apply Now",
-    btn2: "Contact Us",
-    img: "https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1200&q=80",
-    feature: "Trusted Financial Partner",
-    featureDesc: "Serving millions across the country.",
-    stats: [
-      { label: "Active Clients", value: "1.2M+" },
-      { label: "Years of Service", value: "15+" },
-      { label: "Branches", value: "850+" },
-    ],
-    tagColor: "bg-blue-50 text-blue-700",
-    gradient: "from-blue-100 to-sky-50",
-    svgGradient: ["#3b82f6", "#0ea5e9"],
-  },
-
-  // 2. Apply Loan Online Today
-  {
-    tag: "Apply — Easy Online Loan",
-    title: "Apply for a Loan",
-    highlight: "Online Today",
-    desc: "Fast, paperless personal loan application with instant eligibility check and approval. Get funds in your bank in minutes.",
-    btn1: "Apply Now",
-    btn2: "Check Status",
-    img: "https://images.unsplash.com/photo-1521791055366-0d553872125f?auto=format&fit=crop&w=1200&q=80",
-    feature: "Completely Online Process",
-    featureDesc: "No paperwork. No waiting.",
-    stats: [
-      { label: "Approval Time", value: "2 mins" },
-      { label: "Disbursed", value: "₹2,000 Cr+" },
-      { label: "Customer Rating", value: "4.9★" },
-    ],
-    tagColor: "bg-orange-50 text-orange-700",
-    gradient: "from-orange-100 to-yellow-50",
-    svgGradient: ["#f97316", "#f59e0b"],
-  },
-
-  // 3. Instant Loans up to ₹5 Lac
-  {
-    tag: "Limited Offer — Instant Loan",
-    title: "Instant personal loans",
-    highlight: "up to ₹5 Lac",
-    desc: "Get instant approval and disbursal on your loan application. Minimal documents and best-in-class interest rates.",
-    btn1: "Apply Now",
-    btn2: "Know More",
-    img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1200&q=80",
-    feature: "Limited Time Offer",
-    featureDesc: "Zero processing fee this month.",
-    stats: [
-      { label: "Loan Limit", value: "₹5,00,000" },
-      { label: "Processing Fee", value: "₹0" },
-      { label: "Tenure", value: "6-60 months" },
-    ],
-    tagColor: "bg-green-50 text-green-700",
-    gradient: "from-green-100 to-emerald-50",
-    svgGradient: ["#10b981", "#22c55e"],
-  },
+  // ===== Slider Data =====
+  const slides = [
+    {
+      title: "Welcome to",
+      highlight: "Reliance Finance",
+      desc: "Transforming your financial dreams into reality with trust, technology, and transparency.",
+      img: "Image/img3.jpeg",
+    },
+    {
+      title: "Your Loan,",
+      highlight: "Simplified",
+      desc: "Quick, paperless, and transparent loan solutions designed for every need.",
+      img: "Image/img2.jpeg",
+    },
+    {
+      title: "Instant Approval",
+      highlight: "Made Easy",
+      desc: "With cutting-edge digital tools, get your loan approved instantly and securely.",
+      img: "Image/img4.jpeg",
+    },
   ];
 
-  // Auto horizontal scroll every 6s
+  const [index, setIndex] = useState(0);
   useEffect(() => {
-    const container = containerRef.current;
     const interval = setInterval(() => {
-      const nextIndex = (currentIndex + 1) % sections.length;
-      setCurrentIndex(nextIndex);
-      container.scrollTo({
-        left: container.clientWidth * nextIndex,
-        behavior: "smooth",
-      });
-    }, 6000);
+      setIndex((prev) => (prev + 1) % slides.length);
+    }, 7000);
     return () => clearInterval(interval);
-  }, [currentIndex, sections.length]);
+  }, []);
 
-  // Manual scroll functions
-  const scrollPrev = () => {
-    const prev = (currentIndex - 1 + sections.length) % sections.length;
-    setCurrentIndex(prev);
-    containerRef.current.scrollTo({
-      left: containerRef.current.clientWidth * prev,
-      behavior: "smooth",
-    });
+  const next = () => setIndex((prev) => (prev + 1) % slides.length);
+  const prev = () => setIndex((prev) => (prev - 1 + slides.length) % slides.length);
+
+  // ===== Header State =====
+  const [isOpen, setIsOpen] = useState(false);
+  const navItems = [
+    { name: "Home", id: "home" },
+    { name: "About Us", id: "aboutus" },
+    { name: "Services", id: "services" },
+    { name: "Contact", id: "contact" },
+  ];
+  const handleNav = (id) => {
+    navigate("/", { state: { section: id } });
+    setIsOpen(false);
   };
-
-  const scrollNext = () => {
-    const next = (currentIndex + 1) % sections.length;
-    setCurrentIndex(next);
-    containerRef.current.scrollTo({
-      left: containerRef.current.clientWidth * next,
-      behavior: "smooth",
-    });
+  const handleApplyNow = () => {
+    navigate("apply");
   };
 
   return (
-    <div className="relative bg-gray-50">
-      {/* Horizontal scroll container */}
-      <div
-        ref={containerRef}
-        className="flex w-full h-screen overflow-hidden snap-x snap-mandatory scroll-smooth"
-        style={{
-          scrollbarWidth: "none", // Firefox
-          msOverflowStyle: "none", // IE & Edge
-        }}
-      >
-        {/* Hide scrollbar for Chrome, Safari */}
-        <style>{`
-          div::-webkit-scrollbar { display: none; }
-        `}</style>
+    <div className="relative w-full h-screen overflow-hidden bg-gray-900">
+      {/* ===== Header ===== */}
+      <header className="sticky top-0 z-40 ">
+        <div className="flex items-center justify-between px-4 py-2 mx-auto max-w-7xl md:px-6">
+          <div className="flex items-center gap-4 md:gap-10">
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.45 }}
+              className="flex items-center gap-3"
+            >
+              <img src="Image/img1.png" alt="Logo" className="w-32 h-20 md:w-32 md:h-20" />
+            </motion.div>
 
-        {sections.map((s, i) => (
-          <motion.section
-            key={i}
-            className={`snap-start flex-shrink-0 w-full h-screen px-6 py-1 mx-auto max-w-7xl space-y-24 grid items-center grid-cols-1 gap-10 lg:grid-cols-2 ${
-              i % 2 !== 0 ? "lg:flex-row-reverse" : ""
-            }`}
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
+            <nav className="items-center hidden gap-8 md:flex">
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  className="text-sm font-medium text-white cursor-pointer md:text-lg hover:text-indigo-400"
+                  onClick={() => handleNav(item.id)}
+                >
+                  {item.name}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="items-center hidden gap-2 px-2 py-1 bg-white border border-gray-200 rounded-lg md:flex">
+              <Search size={16} />
+              <input className="w-24 text-xs outline-none md:text-sm md:w-36" placeholder="Search" />
+            </div>
+            <button
+              onClick={handleApplyNow}
+              className="hidden px-3 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg text-center-white md:inline-flex hover:bg-indigo-700"
+            >
+              Apply Now
+            </button>
+            <button
+              className="p-2 rounded-md md:hidden hover:bg-gray-100"
+              onClick={() => setIsOpen(!isOpen)}
+            >
+              <Menu size={30} />
+            </button>
+          </div>
+        </div>
+
+        {isOpen && (
+          <motion.nav
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="flex flex-col items-start gap-2 px-4 py-4 bg-white border-t md:hidden"
           >
-            {/* Left Side */}
-            <motion.div variants={itemVariants}>
-              <div
-                className={`inline-block px-3 py-1 text-sm font-medium rounded-full ${s.tagColor}`}
+            {navItems.map((item) => (
+              <a
+                key={item.id}
+                className="text-sm font-medium cursor-pointer hover:text-indigo-600"
+                onClick={() => handleNav(item.id)}
               >
-                {s.tag}
-              </div>
+                {item.name}
+              </a>
+            ))}
+            <button
+              onClick={handleApplyNow}
+              className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg w-36 hover:bg-indigo-700"
+            >
+              Apply Now
+            </button>
+          </motion.nav>
+        )}
+      </header>
 
-              <h2 className="mt-6 text-4xl font-extrabold leading-tight md:text-5xl">
-                {s.title}
-                <span className="text-indigo-600"> {s.highlight}</span>
-              </h2>
+      {/* ===== Slider ===== */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={index}
+          className="absolute inset-0 flex flex-col-reverse items-center justify-center w-full h-full gap-6 overflow-hidden text-white md:flex-row"
+          initial={{ opacity: 0, x: 100 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -100 }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
+        >
+          {/* Left Text */}
+          <motion.div
+            className="z-20 flex flex-col justify-center max-w-xl px-4 text-center md:px-12 md:text-left"
+            initial={{ y: 40, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4, duration: 0.8 }}
+          >
+            <span className="mb-2 text-xs font-semibold tracking-wide text-indigo-400 uppercase md:text-sm">
+              Finance Simplified
+            </span>
+            <h1 className="text-3xl font-bold leading-snug md:text-6xl">
+              {slides[index].title}{" "}
+              <span className="text-indigo-500">{slides[index].highlight}</span>
+            </h1>
+            <p className="mt-4 text-sm text-gray-300 md:text-lg">{slides[index].desc}</p>
+            <motion.a
+              href="/apply"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2 mt-4 text-sm font-medium text-white bg-indigo-600 rounded-full shadow-lg w-60 md:px-6 md:py-3 md:mt-8"
+            >
+              Apply Now
+              <ChevronRight size={18} />
+            </motion.a>
+          </motion.div>
 
-              <p className="max-w-xl mt-4 text-gray-600">{s.desc}</p>
+          {/* Right Image */}
+          <motion.div
+            className="relative flex items-center justify-center w-full h-64 md:h-full md:w-1/2"
+            initial={{ scale: 1.1 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.5, ease: "easeOut" }}
+          >
+            <img
+              src={slides[index].img}
+              alt={slides[index].highlight}
+              className="object-cover w-full h-full rounded-none md:rounded-l-[60px] brightness-[0.85]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-indigo-700/20 via-transparent to-purple-500/20 mix-blend-overlay animate-pulse" />
+          </motion.div>
+        </motion.div>
+      </AnimatePresence>
 
-              <div className="flex flex-wrap gap-3 mt-8">
-                <motion.a
-                  whileHover={{ scale: 1.03 }}
-                  className="inline-flex items-center gap-2 px-5 py-3 font-medium text-white bg-indigo-600 rounded-lg shadow-md"
-                  href="/apply"
-                >
-                  {s.btn1}
-                  <ChevronRight size={16} />
-                </motion.a>
-
-                <motion.a
-                  whileHover={{ scale: 1.03 }}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm border border-gray-200 rounded-lg"
-                  href="/apply"
-                >
-                  {s.btn2}
-                </motion.a>
-              </div>
-
-              <motion.div className="grid max-w-md grid-cols-3 gap-4 mt-8">
-                {s.stats.map((stat, idx) => (
-                  <motion.div
-                    key={idx}
-                    variants={itemVariants}
-                    className="p-3 bg-white rounded-lg shadow-sm"
-                  >
-                    <div className="text-sm text-gray-500">{stat.label}</div>
-                    <div className="text-xl font-semibold">{stat.value}</div>
-                  </motion.div>
-                ))}
-              </motion.div>
-
-            </motion.div>
-
-            {/* Right Side */}
-            <motion.div variants={itemVariants} className="relative">
-              <div
-                className={`aspect-[4/3] w-full rounded-2xl bg-gradient-to-br ${s.gradient} flex items-center justify-center overflow-hidden shadow-lg`}
-              >
-                <div className="relative overflow-hidden shadow-2xl rounded-2xl">
-                  <img
-                    src={s.img}
-                    alt={s.feature}
-                    className="object-cover w-full h-[400px]"
-                  />
-                  <div className="mb-2 text-lg font-bold text-center text-gray-600">
-                    {s.desc.split(".")[0]}.
-                  </div>
-                </div>
-
-                <motion.svg
-                  className="absolute -left-8 -top-8 opacity-40"
-                  width="240"
-                  height="240"
-                  viewBox="0 0 240 240"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  animate={{ rotate: 360, scale: [1, 1.05, 1] }}
-                  transition={{
-                    repeat: Infinity,
-                    duration: 20,
-                    ease: "linear",
-                  }}
-                >
-                  <circle cx="120" cy="120" r="120" fill="url(#g1)" />
-                  <defs>
-                    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0" stopColor={s.svgGradient[0]} />
-                      <stop offset="1" stopColor={s.svgGradient[1]} />
-                    </linearGradient>
-                  </defs>
-                </motion.svg>
-
-                <div className="absolute transform -right-8 bottom-6 rotate-6">
-                  <div className="w-48 p-3 bg-white border border-gray-100 shadow-md rounded-xl">
-                    <div className="text-xs text-gray-500">Featured</div>
-                    <div className="mt-1 font-medium">{s.feature}</div>
-                    <div className="mt-2 text-sm text-gray-500">
-                      {s.featureDesc}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.section>
-        ))}
-      </div>
-
-      {/* Manual scroll buttons */}
+      {/* Navigation Buttons */}
       <button
-        onClick={scrollPrev}
-        className="absolute z-50 p-3 transform -translate-y-1/2 bg-white rounded-full shadow-md top-1/2 left-4"
+        onClick={prev}
+        className="absolute z-30 flex items-center justify-center w-10 h-10 text-white transition rounded-full bg-black/40 left-3 top-1/2 md:w-12 md:h-12 md:left-6 hover:bg-black/60"
       >
-        {"<"}
+        <ChevronLeft size={20} className="md:size-24" />
       </button>
       <button
-        onClick={scrollNext}
-        className="absolute z-50 p-3 transform -translate-y-1/2 bg-white rounded-full shadow-md top-1/2 right-4"
+        onClick={next}
+        className="absolute z-30 flex items-center justify-center w-10 h-10 text-white transition rounded-full bg-black/40 right-3 top-1/2 md:w-12 md:h-12 md:right-6 hover:bg-black/60"
       >
-        {">"}
+        <ChevronRight size={20} className="md:size-24" />
       </button>
+
+      {/* Background Animated Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-black opacity-60 animate-gradient" />
+      <style>
+        {`
+          @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+          }
+          .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+          }
+        `}
+      </style>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Building2, Globe2, Lightbulb, Users } from "lucide-react";
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 50 },
   visible: (i = 0) => ({
@@ -11,9 +12,7 @@ const fadeInUp = {
 };
 
 export default function About() {
-  const highlights = [
-   
-  ];
+  const highlights = [];
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-blue-50 via-white to-blue-100 text-slate-900">
@@ -21,7 +20,7 @@ export default function About() {
       <motion.div
         className="absolute inset-0 z-0 overflow-hidden"
         animate={{ backgroundPosition: ["0% 50%", "100% 50%"] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
         style={{
           backgroundImage:
             "radial-gradient(circle at 30% 30%, rgba(59,130,246,0.15) 0%, transparent 60%), radial-gradient(circle at 70% 70%, rgba(99,102,241,0.15) 0%, transparent 60%)",
@@ -31,49 +30,69 @@ export default function About() {
 
       {/* Hero Section */}
       <motion.section
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        className="relative z-10 max-w-6xl px-4 pt-20 pb-16 mx-auto text-center"
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        viewport={{ once: true }}
+        className="relative z-10 max-w-6xl px-6 pt-20 pb-16 mx-auto text-center md:px-8"
       >
-        <h1 className="text-4xl font-bold text-slate-800 md:text-5xl">
-          About 
+        <h1 className="font-serif text-3xl font-bold md:text-4xl">
+          About
         </h1>
-        <p className="max-w-2xl mx-auto mt-6 text-base text-slate-600">
+        <p className="mt-3 mb-6 text-sm font-thin text-gray-600">
           We are building the future of finance — empowering investors, enterprises,
           and institutions to make smarter, faster, and safer financial decisions.
         </p>
-        
-         <motion.div
-                  className="flex flex-col items-center gap-12 mt-12 md:flex-row"
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true }}
-                  variants={fadeInUp}
-                >
-                  <div className="flex-1">
-                    <img
-                      src="https://www.relakhs.com/wp-content/uploads/2023/05/Reliance-Home-Finance-NCDs-_-Latest-Public-Issue-Details.jpg"
-                      alt="Modern Solutions"
-                      className="transition-transform duration-500 shadow-2xl rounded-3xl hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="mb-2 text-4xl font-bold text-gray-900">
-                      Transform Your Business
-                    </h3>
-                    <p className="mb-2 text-lg text-gray-700">
-                      Our solutions are tailored to meet your unique challenges. With
-                      cutting-edge technology and expert guidance, we ensure that your
-                      business thrives in a competitive environment.
-                    </p>
-                    <button className="px-6 py-3 text-white transition-opacity shadow-lg bg-gradient-to-r from-pink-500 to-orange-400 rounded-xl hover:opacity-90">
-                      Explore More
-                    </button>
-                  </div>
-                </motion.div>
 
-        {/* Floating motion cards */}
+        {/* Image + Text Section */}
+        <motion.div
+          className="flex flex-col items-center gap-10 mt-16 md:flex-row md:gap-16"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeInUp}
+        >
+          {/* Image Container with gradient border */}
+          <motion.div
+            className="relative flex-1 w-full overflow-hidden shadow-2xl rounded-3xl group"
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.5 }}
+          >
+            {/* Border Accent (left side) */}
+            <div className="absolute left-0 top-0 h-full w-[6px] bg-gradient-to-b from-blue-500 via-indigo-500 to-purple-500 rounded-l-3xl"></div>
+
+            {/* You can change side → for right side border, move the div to right-0 */}
+
+            <img
+              src="https://www.relakhs.com/wp-content/uploads/2023/05/Reliance-Home-Finance-NCDs-_-Latest-Public-Issue-Details.jpg"
+              alt="Modern Solutions"
+              className="object-cover w-full h-full max-h-[380px] rounded-3xl"
+            />
+            <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 via-transparent to-indigo-500/10"></div>
+          </motion.div>
+
+          {/* Text Content */}
+          <div className="flex-1 text-center md:text-left">
+            <h3 className="mb-4 text-3xl font-bold text-blue-900 md:text-4xl">
+              Transform Your Business
+            </h3>
+            <p className="mb-6 text-base text-justify text-gray-700 md:text-lg">
+              At Financial Fortress, we believe that good financial planning is absolutely key to everyone at all stages of their lives to ensure total financial security, protect your loved ones and allow absolute peace of mind.
+            </p>
+             <p className="mb-6 text-base text-justify text-gray-700 md:text-lg">
+              To be a World Class Energy Company known for caring and delighting the customers with high quality products and innovative services across domestic and international markets with aggressive growth and delivering superior financial performance. 
+            </p>
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              className="px-6 py-3 text-white shadow-lg bg-gradient-to-r from-indigo-600 to-blue-400 rounded-xl hover:opacity-90"
+            >
+              Explore More
+            </motion.button>
+          </div>
+        </motion.div>
+
+        {/* Floating Glows */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1, y: [0, -10, 0] }}
@@ -88,7 +107,7 @@ export default function About() {
         ></motion.div>
       </motion.section>
 
-      {/* Highlights Section */}
+      {/* Highlights Section (kept same) */}
       <motion.section
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -112,52 +131,6 @@ export default function About() {
           </motion.div>
         ))}
       </motion.section>
-
-      {/* Timeline Section */}
-      <section className="relative z-10 max-w-6xl px-6 mx-auto mt-4 mb-20">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-8 text-3xl font-bold text-center"
-        >
-          Our Journey
-        </motion.h2>
-
-        <div className="relative ml-6 border-l-2 border-blue-200">
-          {[
-            {
-              year: "2013",
-              text: "Founded with a mission to make finance accessible to everyone.",
-            },
-            {
-              year: "2017",
-              text: "Launched digital investment platform, reaching 50,000+ clients.",
-            },
-            {
-              year: "2020",
-              text: "Expanded into wealth analytics, AI-powered advisory, and global trading.",
-            },
-            {
-              year: "2024",
-              text: "Became a trusted financial partner for leading corporates & institutions.",
-            },
-          ].map((milestone, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: i * 0.2 }}
-              className="mb-10 ml-4"
-            >
-              <div className="absolute w-4 h-4 bg-blue-600 rounded-full -left-[9px] border-2 border-white"></div>
-              <h3 className="text-lg font-semibold text-blue-700">{milestone.year}</h3>
-              <p className="mt-1 text-slate-700">{milestone.text}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
     </div>
   );
 }
